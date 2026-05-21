@@ -1,0 +1,37 @@
+# 应用参数（可按现场调整）
+camera:
+  device_index: 0
+  width: 1280
+  height: 720
+  # 检测摄像头时依次尝试的索引上限（0 .. scan_max_index-1）
+  scan_max_index: 10
+inference:
+  model_path: weights/best.pt
+  conf_threshold: 0.35
+  iou_threshold: 0.45
+  # false：缺少 weights/best.pt 时不加载 COCO 预训练，避免与 items.yaml 类别不一致（如 class_index=66）
+  # true：联调时可回退到预训练权重（识别结果与业务编号可能不对应）
+  use_pretrained_fallback: false
+  fallback_pretrained: yolov8n.pt
+paths:
+  items_config: config/items.yaml
+  capture_save_dir: captures
+
+# Modbus TCP Server (FANUC Robot Integration)
+# 所有地址均使用 Holding Register（保持寄存器），不使用线圈
+modbus:
+  enabled: false
+  host: "0.0.0.0"
+  port: 5020           # 默认使用非特权端口（Windows 无需管理员权限）；对接 FANUC 时改为 502
+  reg_trigger: 40700    # 寄存器：机器人写入非零值触发拍照
+  reg_item_id: 40720     # 寄存器：PC写入物品编号，机器人读取
+  reg_status: 40721      # 寄存器：PC写入状态码，机器人读取（0=成功, 1=无物品, 2=错误）
+
+# Web API / MES Integration
+web_api:
+  enabled: false
+  host: "0.0.0.0"
+  port: 8080
+  debug: false
+  cors_origins:
+    - "*"

@@ -1,0 +1,11 @@
+inference:
+  model_path: models/model_20260425_210537.pt
+  conf_threshold: 0.2
+  use_pretrained_fallback: true
+  iou_threshold: 0.45
+training:
+  dataset_root: C:/Users/s/Downloads/USB Camera Recognition(1)/ConveyorVision
+modbus:
+  host: 192.168.1.147
+  port: 503
+  enabled: true

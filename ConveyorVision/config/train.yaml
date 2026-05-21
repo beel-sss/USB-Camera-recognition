@@ -1,0 +1,9 @@
+# train_yolo_template.py 读取本文件。数据集路径仍由 generate_dataset_yaml.py 的 --dataset-root 指定。
+weights: yolov8n.pt
+epochs: 100
+imgsz: 640
+batch: 4
+# 训练输出目录：项目下 runs/detect/<run_name>
+run_name: conveyor
+# 显卡：留空由程序自动检测；单卡写 "0"；CPU 写 "cpu"
+device: ""

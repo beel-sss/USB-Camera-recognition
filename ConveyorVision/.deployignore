@@ -1,0 +1,15 @@
+# Deployment - DO NOT copy these files
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+training_tasks/**/runs/
+training_tasks/**/*.cache
+training_tasks/**/weights/*.pt
+captures/*.jpg
+models/*.pt
+weights/*.pt
+*.pt
+.DS_Store
+Thumbs.db
+conveyorvision/.venv_gpu/

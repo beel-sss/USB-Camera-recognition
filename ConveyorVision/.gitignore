@@ -1,0 +1,71 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Captures (temporary photos - not needed for version control)
+captures/*.jpg
+captures/*.jpeg
+captures/*.png
+captures/*.bmp
+captures/*.tiff
+captures/*.webp
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Model files (large, should be managed separately)
+*.pt
+*.onnx
+*.weights
+
+# Training data (user-specific)
+datasets/*/images/train/*
+datasets/*/images/val/*
+datasets/*/labels/train/*
+datasets/*/labels/val/*
+
+# Training tasks (contains large image datasets - user-specific)
+training_tasks/*/
+!training_tasks/.gitkeep
+
+# Samples (collected data)
+samples/*/
+
+# Config (may contain sensitive info)
+config.local.*
